@@ -31,7 +31,7 @@
   <section class="panel" id="dashboard">
     <div class="panel-head"><h2>Store Admin Panel</h2><button class="btn small" id="lock">Lock</button></div>
     <div class="field"><label>Brand Name</label><input id="editName"></div>
-    <div class="field"><label>WhatsApp Number</label><input id="editWa" placeholder="923001234567"></div>
+    <div class="field"><label>WhatsApp Number</label><input id="editWa" placeholder="923260050006"></div>
     <div class="field"><label>Bio Text</label><textarea id="editBio" rows="2"></textarea></div>
     <button class="btn dark full" id="saveProfile">Save Profile Changes</button>
     <hr class="divider"><h3 style="font-size:13px;margin-bottom:10px">Add New Product</h3>
@@ -44,15 +44,15 @@
   <section class="profile">
     <div class="profile-top"><div class="avatar"><div class="avatar-in" id="initials">JZ</div></div><div class="stats"><div class="stat"><b id="items">4</b><span>Items</span></div><div class="stat"><b>COD</b><span>Online</span></div><div class="stat"><b>24/7</b><span>Support</span></div></div></div>
     <div class="brand" id="brandName">JZ Brands</div><div class="sub">Official Storefront • @jz.brands</div><p class="bio" id="bio"></p>
-    <div class="actions"><a id="waHeader" class="btn dark" href="#">Order on WhatsApp</a><a class="btn" href="https://www.instagram.com/jz.brands" target="_blank">Instagram Profile</a></div>
+    <div class="actions"><a id="waHeader" class="btn dark" href="#">Order on WhatsApp</a><a class="btn" href="https://www.instagram.com/jz.brands" target="_blank">jz.brands</a></div>
   </section>
   <section class="controls"><input class="search" id="search" type="search" placeholder="Search products, apparel, footwear..."><div class="chips" id="chips"></div></section>
   <main class="grid" id="grid"></main>
   <footer class="footer"><b id="footerBrand">JZ Brands</b> • Cash on Delivery &amp; Online Payment across Pakistan</footer>
 </div><div class="toast" id="toast"></div>
 <script>
-const KEY="jz_brands_v1",PIN="1234",CATS=["All","Apparel","Footwear","Accessories","Deals"];
-const DEFAULT={brandName:"JZ Brands",handle:"@jz.brands",whatsapp:"923001234567",bio:"Curated drops & everyday essentials.\nDirect WhatsApp ordering • Fast delivery across Pakistan.",products:[
+const KEY="jz_brands_v1",PIN="50006",CATS=["All","Apparel","Footwear","Accessories","Deals"];
+const DEFAULT={brandName:"JZ Brands",handle:"@jz.brands",whatsapp:"92326050006",bio:"Curated drops & everyday essentials.\nDirect WhatsApp ordering • Fast delivery across Pakistan.",products:[
 {id:"1",title:"Signature Oversized Tee",price:"PKR 2,200",category:"Apparel",img:""},
 {id:"2",title:"Classic Everyday Loafers",price:"PKR 4,800",category:"Footwear",img:""},
 {id:"3",title:"Minimalist Leather Belt",price:"PKR 1,450",category:"Accessories",img:""},
@@ -64,7 +64,7 @@ const $=id=>document.getElementById(id),clone=o=>JSON.parse(JSON.stringify(o));
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function wa(text){const n=(state.whatsapp||"").replace(/\D/g,"")||"923001234567";return"https://wa.me/"+n+"?text="+encodeURIComponent(text)}
+function wa(text){const n=(state.whatsapp||"").replace(/\D/g,"")||"923260050006";return"https://wa.me/"+n+"?text="+encodeURIComponent(text)}
 function renderProfile(){ $("topHandle").textContent=state.handle;$("brandName").textContent=state.brandName;$("footerBrand").textContent=state.brandName;$("bio").textContent=state.bio;$("items").textContent=state.products.length;$("initials").textContent=(state.brandName||"JZ").trim().slice(0,2).toUpperCase();$("waHeader").href=wa("Assalam-o-Alaikum "+state.brandName+"! I would like to place an order.") }
 function art(cat){return {Apparel:["👕","#e4e4e7"],Footwear:["👟","#e2e8f0"],Accessories:["🛍️","#e7e5e4"],Deals:["🎁","#dcfce7"]}[cat]||["👕","#e4e4e7"]}
 function renderChips(){ $("chips").innerHTML=CATS.map(c=>`<button class="chip ${active===c?"active":""}" data-cat="${c}">${c}</button>`).join("");document.queryAll?0:0;document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderChips();renderProducts()})}
@@ -74,9 +74,9 @@ $("search").oninput=e=>{query=e.target.value;renderProducts()};
 $("adminToggle").onclick=()=>{if(unlocked){$("dashboard").classList.toggle("open");renderAdmin()}else $("login").classList.toggle("open")};
 $("closeLogin").onclick=()=>$("login").classList.remove("open");
 $("unlock").onclick=()=>{if($("pin").value.trim()===PIN){unlocked=true;$("pin").value="";$("login").classList.remove("open");$("dashboard").classList.add("open");renderAdmin();toast("Admin unlocked")}else toast("Incorrect PIN")};
-$("pin").onkeydown=e=>{if(e.key==="Enter")$("unlock").click()};
+$("pin").onkeydown=e=>{if(e.key==="50006")$("unlock").click()};
 $("lock").onclick=()=>{unlocked=false;$("dashboard").classList.remove("open");toast("Admin locked")};
-$("saveProfile").onclick=()=>{state.brandName=$("editName").value.trim()||"JZ Brands";state.whatsapp=$("editWa").value.trim()||"923001234567";state.bio=$("editBio").value.trim();save();renderProfile();renderProducts();toast("Profile saved")};
+$("saveProfile").onclick=()=>{state.brandName=$("editName").value.trim()||"JZ Brands";state.whatsapp=$("editWa").value.trim()||"923260050006";state.bio=$("editBio").value.trim();save();renderProfile();renderProducts();toast("Profile saved")};
 $("addProduct").onclick=()=>{const title=$("newTitle").value.trim(),price=$("newPrice").value.trim(),category=$("newCategory").value,img=$("newImage").value.trim();if(!title||!price){toast("Enter title and price");return}state.products.unshift({id:"p"+Date.now(),title,price,category,img});$("newTitle").value="";$("newPrice").value="";$("newImage").value="";save();renderProfile();renderProducts();renderAdmin();toast("Product added")};
 $("reset").onclick=()=>{state=clone(DEFAULT);save();renderProfile();renderChips();renderProducts();renderAdmin();toast("Demo restored")};
 renderProfile();renderChips();renderProducts();
